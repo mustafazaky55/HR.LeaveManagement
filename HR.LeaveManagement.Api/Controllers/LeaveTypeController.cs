@@ -22,7 +22,7 @@ namespace HR.LeaveManagement.Api.Controllers
             this._mediator = mediator;
         }
         [HttpGet]
-        public async Task<List<LeaveTypeDTO>> Get()
+        public async Task<List<LeaveTypeDto>> Get()
         {
             var LeaveTypes = await _mediator.Send(new GetLeaveTypesQuery());
             return LeaveTypes;
@@ -39,13 +39,13 @@ namespace HR.LeaveManagement.Api.Controllers
         [ProducesResponseType(201)]
         [ProducesResponseType(400)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult> Post([FromBody] CreateLeaveTypeCommand leaveType)
+        public async Task<ActionResult> Post(CreateLeaveTypeCommand leaveType)
         {
             var response = await _mediator.Send(leaveType);
             return CreatedAtAction(nameof(Get), new { id = response });
         }
 
-        [HttpPut("{id}")]
+        [HttpPut]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(400)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
