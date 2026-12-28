@@ -16,7 +16,7 @@ namespace HR.LeaveManagement.Application.Mapping
     {
         public LeaveTypeProfile()
         {
-            CreateMap<LeaveTypeDTO, LeaveType>().ReverseMap();
+            CreateMap<LeaveTypeDto, LeaveType>().ReverseMap();
             CreateMap<LeaveType , LeaveTypeDetailsDTO>();
             CreateMap<CreateLeaveTypeCommand, LeaveType>();
             CreateMap<UpdateLeaveTypeCommand, LeaveType>();

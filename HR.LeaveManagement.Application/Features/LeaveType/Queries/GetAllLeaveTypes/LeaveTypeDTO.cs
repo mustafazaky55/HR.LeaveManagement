@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace HR.LeaveManagement.Application.Features.LeaveType.Queries.GetAllLeaveTypes
 {
-    public class LeaveTypeDTO
+    public class LeaveTypeDto
     {
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;

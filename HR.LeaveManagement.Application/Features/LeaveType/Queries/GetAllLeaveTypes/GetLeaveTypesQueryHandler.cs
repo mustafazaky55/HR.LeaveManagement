@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 namespace HR.LeaveManagement.Application.Features.LeaveType.Queries.GetAllLeaveTypes
 {
     public class GetLeaveTypesQueryHandler : IRequestHandler<GetLeaveTypesQuery,
-        List<LeaveTypeDTO>>
+        List<LeaveTypeDto>>
     {
         private readonly IMapper _mapper;
         private readonly ILeaveTypeRepository _leaveTypeRepository;
@@ -23,13 +23,13 @@ namespace HR.LeaveManagement.Application.Features.LeaveType.Queries.GetAllLeaveT
             this._leaveTypeRepository = leaveTypeRepository;
             this.appLogger = appLogger;
         }
-        public async Task<List<LeaveTypeDTO>> Handle(GetLeaveTypesQuery request, CancellationToken cancellationToken)
+        public async Task<List<LeaveTypeDto>> Handle(GetLeaveTypesQuery request, CancellationToken cancellationToken)
         {
             // query db
             var LeaveTypes = await _leaveTypeRepository.GetAsync();
 
             //convert
-             var data = _mapper.Map<List<LeaveTypeDTO>>(LeaveTypes);
+             var data = _mapper.Map<List<LeaveTypeDto>>(LeaveTypes);
 
             appLogger.LogInformation("Leave types were retrieved successfully");
             //return
