@@ -35,7 +35,7 @@ Dependencies point inward: Api, Infrastructure, and Persistence depend on Applic
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/mustafazaky55/HR.LeaveManagement.Clean.git
+   git clone https://github.com/mustafazaky55/HR.LeaveManagement.git
    cd HR.LeaveManagement.Clean
    ```
 
