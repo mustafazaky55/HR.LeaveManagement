@@ -6,7 +6,6 @@ using HR.LeaveManagement.Application.Features.LeaveAllocation.Queries.GetLeaveAl
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
 namespace HR.LeaveManagement.Api.Controllers
 {
