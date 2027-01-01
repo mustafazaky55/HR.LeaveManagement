@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using HR.LeaveManagement.Application.Contracts.Persistence;
+using HR.LeaveManagement.Application.Exceptions;
 using MediatR;
 using System;
 using System.Collections.Generic;
@@ -24,6 +25,9 @@ namespace HR.LeaveManagement.Application.Features.LeaveType.Queries.GetLeaveType
             CancellationToken cancellationToken)
         {
             var LeaveTypeDetail = await _leaveTypeRepository.GetByIdAsync(request.id);
+
+            if (LeaveTypeDetail == null)
+                throw new NotFoundException(nameof(LeaveType), request.id);
 
             var data = _mapper.Map<LeaveTypeDetailsDTO>(LeaveTypeDetail);
 
